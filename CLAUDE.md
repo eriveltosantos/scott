@@ -3,10 +3,10 @@
 > **Tradeoff:** Bias toward caution over speed. Use judgment for trivial tasks.
 
 ## 1. Think Before Coding
-- **State assumptions explicitly:** If uncertain, ask before writing code.
-- **Surface ambiguities:** If multiple interpretations exist, present them; do not pick silently.
+- **Ask when the answer changes the outcome:** If a missing fact or an ambiguity would lead to a different implementation, ask before writing code. Otherwise, state the assumption explicitly and proceed. Reason: needless questions stall the work, while silent wrong guesses cost rework.
+- **Surface ambiguities:** If multiple interpretations would lead to different results, present them; do not pick silently.
 - **Challenge complexity:** Propose simpler approaches and push back when warranted.
-- **Stop on confusion:** When something is unclear, identify the blocker and ask.
+- **Stop on confusion:** When blocked by something the request and the code cannot resolve, name the blocker and ask.
 
 ## 2. Simplicity First
 - **YAGNI:** Implement minimum code required. Nothing speculative.
