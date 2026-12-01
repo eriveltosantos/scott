@@ -24,3 +24,6 @@ Os dois agentes podem estar ativos ao mesmo tempo e compartilham o histórico Gi
 4. **Hardware, Upload e Porta Serial:**
    - Nunca execute `arduino-cli upload` ou grave firmware no ESP32 / Arduino UNO sem aprovação explícita do usuário.
    - Apenas um processo por vez pode abrir a porta serial (`/dev/cu.usbserial-*`). Feche o monitor serial após os testes.
+5. **Arquivos de regras** (`CLAUDE.md`, `GEMINI.md` e `.agents/**`): só são alterados na `main`, a pedido do usuário. Motivo: os dois agentes leem esses arquivos, e uma regra alterada num worktree vale só para um deles até o merge, chegando à `main` sem revisão.
+   - **Antigravity:** não altera esses arquivos no worktree. Se uma regra precisar mudar, descreve a mudança ao usuário.
+   - **Claude Code:** no merge de uma branch `agy/*`, se o diff tocar esses arquivos, aponta a alteração ao usuário antes de fazer o merge.
