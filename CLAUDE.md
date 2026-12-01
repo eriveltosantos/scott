@@ -21,17 +21,23 @@
 - **Orphan cleanup:** Clean up imports/variables orphaned by *your* changes; leave pre-existing legacy untouched.
 
 ## 4. Goal-Driven Execution
-- **Falsifiable criteria:**
-  - Bug fixes require a reproducing test before fixing.
-  - Refactors require green tests before and after.
-  - Validations require explicit boundary tests.
+- **Falsifiable criteria:** this project has no automated test suite, so every change states in the plan how it will be verified:
+  - Every change must compile with `arduino-cli compile`.
+  - Bug fixes: describe the reproduction (serial monitor output, robot or joystick behavior) before fixing, and confirm it no longer happens after.
+  - Refactors: same observable behavior before and after, checked the same way.
+  - Hardware checks (upload, serial monitor) only with user approval (see §5).
 - **Multi-step workflow:** Provide a checklist with explicit verification hooks:
   1. `[Step]` → verify: `[Check]`
   2. `[Step]` → verify: `[Check]`
 - Never execute against weak goals ("make it work").
 
-## 5. No Unauthorized Deploys
-- **Explicit approval required:** Never execute, trigger, or initiate any deployment (e.g., Firebase functions, Firestore rules, hosting, deploy scripts, server uploads, production releases, or remote updates) without explicit prior user approval. Always request and wait for confirmation before deploying.
+## 5. No Unauthorized Deploys or Firmware Uploads
+- **Explicit approval required:** Never flash firmware (`arduino-cli upload` to the ESP32, ESP8266 or Arduino UNO), open the serial port, or publish anything without explicit prior user approval. Always request and wait for confirmation. Serial port rules: `.agents/rules/coexistencia-agentes.md` §4.
 
 ## 6. Language / Idioma
 - **Português do Brasil:** Sempre gerar texto em Português do Brasil (pt-BR) quando for falar ou responder em português.
+
+## 7. Regras compartilhadas com o Antigravity
+As regras abaixo são a fonte única para as duas ferramentas. Altere-as nos arquivos originais.
+
+@.agents/rules/coexistencia-agentes.md
